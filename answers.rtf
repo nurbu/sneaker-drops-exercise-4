@@ -1,0 +1,60 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2867
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\margl1440\margr1440\vieww14200\viewh14260\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 Step 1\
+\
+Movie /movies /movies/7\
+\
+Studios /studios /studio/\{id\}\
+\
+Step 2\
+\
+All movies Get /movies 200 Data gets returned and that\'92s it.\
+\
+One movie Get /movies/7 200 Again Data returned and that\'92s all.\
+\
+Add a movie Post /movies 201 shows you created\
+\
+Update a movie Put /movies/7 200 resource changed and shown.\
+\
+Delete a movie Delete /movies/7 204 successfully deleted\
+\
+Step 3\
+\
+\{\
+"title": \'93Obsession,\
+"release_year": 2026,\
+"rating": 9,\
+"studio_id": 21\
+\}\
+\
+We use the id cause it would take too much space within the load and would make it easier on server so its not slow.\
+\
+Step 4\
+\
+Tries to get a movie that doesn\'92t exist 404 The movie just doesn\'92t exist, so nothing can be returned.\
+\
+Tries to add a movie with no name 422 The input doesn\'92t have all the details needed to add to the /movies.\
+\
+Bad format 400 The format of the request can\'92t be handled.\
+\
+Step 5\
+\
+Certain rating /movies?min_rating=8.0\
+\
+Genre /movies?genre=thriller\
+\
+They are just filtering from the /movies we have similar to an sql query\
+\
+Step 6\
+\
+Get /movies and /movies/\{id\} are safe and idempotent as they just ready only and get the same output.\
+\
+Put /movies/7 and Delete /movies/7 Not safe and Idempotent changes the data and deletes the resource but both are consistent as once its changed it just changes and once its deleted it no longer able to be deleted.\
+\
+Post /movies is not safe or idempotent cause it has to create a brand new resource every time.\
+}
